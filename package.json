@@ -1,0 +1,1 @@
+{"name":"mission-classes","version":"1.0.0","private":true,"description":"Mission Classes website for Vercel + Supabase","scripts":{"start":"npx serve ."}}

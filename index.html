@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission Classes — A Better Path To Success</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#0b4fd6;--blue2:#1e7bff;--sky:#e8f2ff;--ink:#123;--green:#16a34a;--red:#dc2626}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);min-height:100vh;
+background:linear-gradient(135deg,#ffffff,#e8f2ff 40%,#cfe4ff 70%,#ffffff);background-size:300% 300%;animation:bgmove 14s ease infinite}
+@keyframes bgmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.float-emoji{position:fixed;font-size:26px;opacity:.35;animation:floaty 7s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-26px) rotate(8deg)}}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 90px;position:relative;z-index:1}
+.view{display:none;animation:pagein .45s ease both}
+.view.on{display:block}
+@keyframes pagein{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.logo{width:170px;height:170px;border-radius:50%;display:block;margin:26px auto 10px;animation:bob 3.2s ease-in-out infinite;
+box-shadow:0 14px 34px rgba(11,79,214,.35);border:5px solid #fff}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+h1{text-align:center;color:var(--blue);font-size:34px;letter-spacing:.5px;animation:pagein .6s ease both}
+.tag{text-align:center;color:#456;font-weight:600;margin:4px 0 26px}
+.btn{display:block;width:100%;padding:16px;margin:12px 0;border:none;border-radius:16px;font-size:18px;font-weight:700;
+cursor:pointer;color:#fff;background:linear-gradient(90deg,var(--blue),var(--blue2));position:relative;overflow:hidden;
+box-shadow:0 8px 20px rgba(11,79,214,.3);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 2.8s ease infinite}
+@keyframes shine{0%{left:-80%}55%,100%{left:130%}}
+.btn.white{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.btn.small{padding:10px;font-size:15px;margin:6px 0}
+.btn.green{background:linear-gradient(90deg,#15803d,#22c55e)}
+.btn.red{background:linear-gradient(90deg,#b91c1c,#ef4444)}
+.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 6px 18px rgba(11,79,214,.12);animation:pagein .5s ease both}
+.card h3{color:var(--blue);margin-bottom:8px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border:2px solid #c9defc;border-radius:12px;font-size:16px;background:#fbfdff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue2)}
+label{font-weight:600;font-size:14px;color:#345}
+.back{background:#fff;color:var(--blue);border:2px solid var(--blue);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;margin-bottom:12px}
+.back .arr{display:inline-block;animation:backarr 1.2s ease-in-out infinite}
+@keyframes backarr{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+h2{color:var(--blue);margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#fff;border-radius:18px;padding:20px 10px;text-align:center;cursor:pointer;box-shadow:0 6px 18px rgba(11,79,214,.12);
+font-weight:700;color:var(--blue);animation:pagein .5s ease both;transition:transform .15s}
+.tile:active{transform:scale(.95)}
+.tile .ic{font-size:34px;display:block;margin-bottom:8px;animation:bob 2.6s ease-in-out infinite}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px}
+.tab{flex:0 0 auto;padding:10px 16px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);font-weight:700;cursor:pointer}
+.tab.on{background:var(--blue);color:#fff;animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.pill.paid{background:#dcfce7;color:var(--green)} .pill.part{background:#fef3c7;color:#b45309} .pill.pend{background:#fee2e2;color:var(--red)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eef4ff}
+.row:last-child{border-bottom:none}
+.small-txt{font-size:13px;color:#567}
+.popup-bg{position:fixed;inset:0;background:rgba(10,30,70,.5);display:none;z-index:50;align-items:flex-start;justify-content:center;overflow-y:auto}
+.popup-bg.on{display:flex}
+.popup{background:#fff;width:min(94vw,520px);margin:26px 0;border-radius:20px;padding:20px;animation:dropin .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes dropin{from{opacity:0;transform:translateY(-70px)}to{opacity:1;transform:none}}
+.att-btn{width:44px;height:44px;border-radius:12px;border:2px solid #c9defc;background:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.att-btn.P{background:var(--green);color:#fff;border-color:var(--green)}
+.att-btn.A{background:var(--red);color:#fff;border-color:var(--red)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal div{text-align:center;padding:9px 0;border-radius:10px;background:#f2f7ff;font-weight:700;animation:pop .35s ease both}
+.cal div.P{background:#dcfce7;color:var(--green)} .cal div.A{background:#fee2e2;color:var(--red)}
+.media img,.media video{width:100%;border-radius:14px;display:block}
+.err{background:#fee2e2;color:#991b1b;padding:12px;border-radius:12px;margin:10px 0;font-weight:600;display:none}
+.ok{background:#dcfce7;color:#166534;padding:12px;border-radius:12px;margin:10px 0;font-weight:600;display:none}
+.confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:99;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+.big-photo{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;z-index:80;align-items:center;justify-content:center}
+.big-photo.on{display:flex}
+.big-photo img{max-width:96vw;max-height:92vh;border-radius:12px;animation:pop .3s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<span class="float-emoji" style="left:4%;top:12%">📚</span>
+<span class="float-emoji" style="right:5%;top:20%;animation-delay:1s">✏️</span>
+<span class="float-emoji" style="left:7%;top:70%;animation-delay:2s">🎓</span>
+<span class="float-emoji" style="right:7%;top:78%;animation-delay:.5s">📐</span>
+<div class="wrap">
+
+<!-- HOME -->
+<section id="v-home" class="view on">
+  <img class="logo" src="logo.png" alt="Mission Classes Logo">
+  <h1>Mission Classes</h1>
+  <p class="tag">A Better Path To Success</p>
+  <button class="btn" onclick="show('v-teacher-login')">👩‍🏫 Teacher Login</button>
+  <button class="btn white" onclick="show('v-super-login')">👑 Login as Super Admin</button>
+  <button class="btn" onclick="show('v-student-login')">🎒 Student Login</button>
+</section>
+
+<!-- TEACHER LOGIN -->
+<section id="v-teacher-login" class="view">
+  <button class="back" onclick="show('v-home')"><span class="arr">←</span> Back</button>
+  <h2>👩‍🏫 Teacher Login</h2>
+  <div class="card">
+    <label>Username</label><input id="t-user" autocomplete="username">
+    <label>Password</label><input id="t-pass" type="password" autocomplete="current-password">
+    <div class="err" id="t-err"></div>
+    <button class="btn" onclick="teacherLogin()">Login</button>
+  </div>
+</section>
+
+<!-- SUPER LOGIN -->
+<section id="v-super-login" class="view">
+  <button class="back" onclick="show('v-home')"><span class="arr">←</span> Back</button>
+  <h2>👑 Login as Super Admin</h2>
+  <div class="card">
+    <label>Password</label><input id="sa-pass" type="password" autocomplete="current-password">
+    <div class="err" id="sa-err"></div>
+    <button class="btn" onclick="superLogin()">Login</button>
+  </div>
+</section>
+
+<!-- STUDENT LOGIN -->
+<section id="v-student-login" class="view">
+  <button class="back" onclick="show('v-home')"><span class="arr">←</span> Back</button>
+  <h2>🎒 Student Login</h2>
+  <div class="card">
+    <label>Phone Number</label><input id="s-phone" type="tel" inputmode="numeric" placeholder="10 digit number">
+    <label>Security PIN</label><input id="s-pin" type="password" inputmode="numeric" placeholder="PIN given by teacher">
+    <div class="err" id="s-err"></div>
+    <button class="btn" onclick="studentLogin()">Login</button>
+  </div>
+</section>
+
+<!-- CHOOSE PROFILE -->
+<section id="v-choose" class="view">
+  <button class="back" onclick="show('v-student-login')"><span class="arr">←</span> Back</button>
+  <h2>Choose Profile</h2>
+  <p class="small-txt" style="margin-bottom:10px">More than one student is on this number. Tap your profile.</p>
+  <div id="choose-list"></div>
+</section>
+
+<!-- STAFF -->
+<section id="v-staff" class="view">
+  <button class="back" onclick="logout()"><span class="arr">←</span> Logout</button>
+  <h2 id="staff-title">Teacher Panel</h2>
+  <div class="tabs" id="staff-tabs"></div>
+  <div id="staff-body"></div>
+</section>
+
+<!-- STUDENT -->
+<section id="v-student" class="view">
+  <button class="back" onclick="logout()"><span class="arr">←</span> Logout</button>
+  <div id="student-body"></div>
+</section>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup-bg" id="popup-bg"><div class="popup" id="popup"></div></div>
+<div class="big-photo" id="big-photo" onclick="this.classList.remove('on')"><img id="big-photo-img"></div>
+
+<script>
+let TOKEN = sessionStorage.getItem('mc-token') || '';
+let ROLE = sessionStorage.getItem('mc-role') || '';
+let STAFF = null, STUDENT = null, staffTab = 'students', studentSection = 'home';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const monthName = m => { const [y,mo] = m.split('-'); return MONTHS[Number(mo)-1] + ' ' + y; };
+const thisMonth = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); };
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+
+async function api(action, data = {}) {
+  const res = await fetch('/api/app', { method:'POST', headers:{'Content-Type':'application/json','x-token':TOKEN}, body: JSON.stringify({action, ...data}) });
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(out.error || 'Something went wrong. Try again.');
+  return out;
+}
+function show(id){ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on')); $(id).classList.add('on'); window.scrollTo(0,0); }
+function err(id,msg){ const e=$(id); e.textContent=msg; e.style.display=msg?'block':'none'; }
+function confetti(){ const cols=['#0b4fd6','#1e7bff','#facc15','#22c55e','#fff'];
+  for(let i=0;i<40;i++){ const c=document.createElement('div'); c.className='confetti';
+    c.style.left=Math.random()*100+'vw'; c.style.background=cols[i%cols.length];
+    c.style.animationDelay=(Math.random()*.5)+'s'; document.body.appendChild(c); setTimeout(()=>c.remove(),3200);} }
+function popup(html){ $('popup').innerHTML = html; $('popup-bg').classList.add('on'); }
+function closePopup(){ $('popup-bg').classList.remove('on'); }
+$('popup-bg').addEventListener('click', e => { if(e.target.id==='popup-bg') closePopup(); });
+function logout(){ TOKEN=''; ROLE=''; sessionStorage.clear(); show('v-home'); }
+function setSession(token, role){ TOKEN=token; ROLE=role; sessionStorage.setItem('mc-token',token); sessionStorage.setItem('mc-role',role); }
+
+// ---------- Logins ----------
+async function superLogin(){ err('sa-err','');
+  try{ const r = await api('superLogin',{password:$('sa-pass').value}); setSession(r.token,'super'); confetti(); loadStaff(); }
+  catch(e){ err('sa-err',e.message); } }
+async function teacherLogin(){ err('t-err','');
+  try{ const r = await api('teacherLogin',{username:$('t-user').value,password:$('t-pass').value}); setSession(r.token,'teacher'); confetti(); loadStaff(); }
+  catch(e){ err('t-err',e.message); } }
+async function studentLogin(){ err('s-err','');
+  try{ const r = await api('studentLogin',{phone:$('s-phone').value,pin:$('s-pin').value});
+    if(r.choose){ $('choose-list').innerHTML = r.profiles.map(p =>
+      `<div class="card" onclick="openProfile('${p.token}')"><h3>🎒 ${esc(p.name)}</h3><p class="small-txt">Standard ${esc(p.standard)}</p></div>`).join('');
+      show('v-choose'); }
+    else openProfile(r.profiles[0].token);
+  } catch(e){ err('s-err',e.message); } }
+function openProfile(token){ setSession(token,'student'); confetti(); studentSection='home'; loadStudent(); }
+
+// ---------- Staff ----------
+async function loadStaff(){
+  try{ STAFF = await api('staffData'); }catch(e){ logout(); return; }
+  $('staff-title').textContent = STAFF.role==='super' ? '👑 Super Admin Panel' : '👩‍🏫 Teacher Panel';
+  const tabs = [['students','🎒 Students'],['attendance','✅ Attendance'],['notices','📢 Notices'],['media','📸 Photos & Videos'],['leaves','✉️ Leave Applications'],['results','🏆 Test Results']];
+  if(STAFF.role==='super') tabs.push(['teachers','👩‍🏫 Teachers']);
+  $('staff-tabs').innerHTML = tabs.map(([k,l])=>`<button class="tab ${staffTab===k?'on':''}" onclick="staffTab='${k}';loadStaff()">${l}</button>`).join('');
+  ({students:renderStudents,attendance:renderAttendance,notices:renderNotices,media:renderMedia,leaves:renderLeaves,results:renderResults,teachers:renderTeachers}[staffTab]||renderStudents)();
+  show('v-staff');
+}
+function feePaidFor(studentId, month){ return STAFF.fees.filter(f=>f.studentId===studentId&&f.month===month).reduce((a,f)=>a+Number(f.amount),0); }
+function feeStatus(student, month){
+  const paid = feePaidFor(student.id, month), remaining = student.monthlyFee - paid;
+  if(remaining<=0) return {paid,remaining:0,label:'Paid',cls:'paid'};
+  if(paid>0) return {paid,remaining,label:'Partly Paid',cls:'part'};
+  return {paid:0,remaining,label:'Pending',cls:'pend'};
+}
+function renderStudents(){
+  const m = thisMonth();
+  $('staff-body').innerHTML = `<button class="btn" onclick="addStudentPopup()">➕ Add Student</button>` +
+    (STAFF.students.length ? STAFF.students.map(s=>{ const f=feeStatus(s,m); return `
+    <div class="card"><h3>🎒 ${esc(s.name)}</h3>
+      <p class="small-txt">Standard ${esc(s.standard)} · 📱 ${esc(s.phone)} · Code: <b>${esc(s.code)}</b></p>
+      <p style="margin:8px 0">Monthly Fee ₹${s.monthlyFee} · ${monthName(m)}: <span class="pill ${f.cls}">${f.label}</span>
+      ${f.cls==='part'?`<br><b>Paid ₹${f.paid} · Remaining fee: ₹${f.remaining}</b>`:''}
+      ${f.cls==='pend'?`<br><b>Remaining fee: ₹${f.remaining}</b>`:''}</p>
+      <button class="btn small" onclick="feePopup('${s.id}')">💰 Fee / Add Month</button>
+      <button class="btn small white" onclick="resultPopup('${s.id}')">🏆 Add Test Result</button>
+      <button class="btn small white" onclick="editStudentPopup('${s.id}')">✏️ Edit / Reset PIN</button>
+      <button class="btn small red" onclick="deleteStudent('${s.id}')">🗑️ Delete Student</button>
+    </div>`;}).join('') : '<div class="card">No students yet. Tap Add Student.</div>');
+}
+function addStudentPopup(){
+  popup(`<h2>➕ Add Student</h2>
+    <label>Student Name</label><input id="as-name">
+    <label>Standard</label><input id="as-std" placeholder="Example: 6th">
+    <label>Monthly Fee (₹)</label><input id="as-fee" type="number" inputmode="numeric">
+    <label>Phone Number</label><input id="as-phone" type="tel" inputmode="numeric" placeholder="10 digit number">
+    <label>Security PIN (give this PIN to the student)</label><input id="as-pin" inputmode="numeric" placeholder="Example: 1234">
+    <button class="btn small white" onclick="document.getElementById('as-pin').value=Math.floor(1000+Math.random()*9000)">🎲 Generate PIN</button>
+    <p class="small-txt">If two students have the same phone number, they will see all profiles together after login.</p>
+    <div class="err" id="as-err"></div>
+    <button class="btn" onclick="addStudent()">Add Student</button>
+    <button class="btn white" onclick="closePopup()">Cancel</button>`);
+}
+async function addStudent(){
+  try{ const r = await api('addStudent',{name:$('as-name').value,standard:$('as-std').value,monthlyFee:$('as-fee').value,phone:$('as-phone').value,pin:$('as-pin').value});
+    popup(`<h2>✅ Student Added</h2><div class="card"><h3>🎒 ${esc(r.student.name)}</h3>
+      <p>Unique Code: <b>${esc(r.student.code)}</b></p>
+      <p class="small-txt">Give the student the security PIN you set. Only teacher and super admin can see the unique code.</p></div>
+      <button class="btn" onclick="closePopup();loadStaff()">Done</button>`);
+  }catch(e){ err('as-err',e.message); }
+}
+function editStudentPopup(id){ const s=STAFF.students.find(x=>x.id===id);
+  popup(`<h2>✏️ Edit Student</h2>
+    <label>Name</label><input id="es-name" value="${esc(s.name)}">
+    <label>Standard</label><input id="es-std" value="${esc(s.standard)}">
+    <label>Monthly Fee (₹)</label><input id="es-fee" type="number" value="${s.monthlyFee}">
+    <label>Phone Number</label><input id="es-phone" value="${esc(s.phone)}">
+    <label>New Security PIN (leave blank to keep old)</label><input id="es-pin" inputmode="numeric">
+    <div class="err" id="es-err"></div>
+    <button class="btn" onclick="editStudent('${id}')">Save</button>
+    <button class="btn white" onclick="closePopup()">Cancel</button>`);
+}
+async function editStudent(id){
+  try{ await api('editStudent',{studentId:id,name:$('es-name').value,standard:$('es-std').value,monthlyFee:$('es-fee').value,phone:$('es-phone').value,pin:$('es-pin').value});
+    closePopup(); loadStaff(); }catch(e){ err('es-err',e.message); }
+}
+async function deleteStudent(id){ const s=STAFF.students.find(x=>x.id===id);
+  if(!confirm('Delete student '+s.name+'? All fee, attendance and results will be removed.')) return;
+  await api('deleteStudent',{studentId:id}); loadStaff(); }
+function monthOptions(sel){ let out=''; const now=new Date();
+  for(let i=-11;i<=1;i++){ const d=new Date(now.getFullYear(),now.getMonth()+i,1);
+    const m=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    out+=`<option value="${m}" ${m===sel?'selected':''}>${monthName(m)}</option>`; } return out; }
+function feeRecordHtml(student, fees){
+  const paid = {}; fees.filter(f=>f.studentId===student.id).forEach(f=>paid[f.month]=(paid[f.month]||0)+Number(f.amount));
+  const months = Object.keys(paid).sort().reverse();
+  if(!months.length) return '<p class="small-txt">No fee record yet.</p>';
+  return months.map(m=>{ const p=paid[m], rem=student.monthlyFee-p;
+    const label = rem<=0?'Paid':(p>0?'Partly Paid':'Pending'), cls=rem<=0?'paid':(p>0?'part':'pend');
+    return `<div class="row"><span><b>${monthName(m)}</b><br><span class="small-txt">Paid ₹${p} of ₹${student.monthlyFee}${rem>0?' · Remaining fee: ₹'+rem:''}</span></span><span class="pill ${cls}">${label}</span></div>`; }).join('');
+}
+function feePopup(id){ const s=STAFF.students.find(x=>x.id===id); const m=thisMonth(); const f=feeStatus(s,m);
+  popup(`<h2>💰 Fee — ${esc(s.name)}</h2>
+    <p>Monthly Fee: <b>₹${s.monthlyFee}</b></p>
+    <label>Month</label><select id="fee-month">${monthOptions(m)}</select>
+    <label>Amount Paid (₹) — leave blank for full remaining fee</label><input id="fee-amt" type="number" inputmode="numeric" placeholder="Example: half fee amount">
+    <p class="small-txt" id="fee-info"></p>
+    <div class="err" id="fee-err"></div><div class="ok" id="fee-ok"></div>
+    <button class="btn green" onclick="recordFee('${id}')">➕ Add Month / Mark Paid</button>
+    <h3 style="color:var(--blue);margin:16px 0 6px">Month List — Previous Fee Record</h3>
+    <div id="fee-record">${feeRecordHtml(s,STAFF.fees)}</div>
+    <div id="fee-payments">${STAFF.fees.filter(x=>x.studentId===id).slice().reverse().map(p=>
+      `<div class="row"><span class="small-txt">${monthName(p.month)} · ₹${p.amount}</span><button class="tab" onclick="undoFee('${p.id}','${id}')">Undo</button></div>`).join('')}</div>
+    <button class="btn white" onclick="closePopup();loadStaff()">Close</button>`);
+  const upd=()=>{ const st=feeStatus(s,$('fee-month').value);
+    $('fee-info').innerHTML = monthName($('fee-month').value)+': <b>'+st.label+'</b> · Paid ₹'+st.paid+(st.remaining>0?' · <b>Remaining fee: ₹'+st.remaining+'</b>':''); };
+  $('fee-month').addEventListener('change',upd); upd();
+}
+async function recordFee(id){
+  try{ const r=await api('recordFee',{studentId:id,month:$('fee-month').value,amount:$('fee-amt').value});
+    STAFF=await api('staffData'); const ok=$('fee-ok');
+    ok.textContent = r.status==='paid' ? '✅ '+monthName($('fee-month').value)+' fee marked paid!' : '✅ Part payment saved. Remaining fee: ₹'+r.remaining;
+    ok.style.display='block'; err('fee-err','');
+    const s=STAFF.students.find(x=>x.id===id);
+    $('fee-record').innerHTML=feeRecordHtml(s,STAFF.fees); $('fee-amt').value='';
+    $('fee-month').dispatchEvent(new Event('change')); confetti();
+  }catch(e){ err('fee-err',e.message); }
+}
+async function undoFee(pid,sid){ await api('undoFee',{paymentId:pid}); STAFF=await api('staffData'); feePopup(sid); }
+
+
+// ---------- Attendance (standard wise) ----------
+let attStd='all', attDate=today(), attMonth=thisMonth();
+function renderAttendance(){
+  const stds=[...new Set(STAFF.students.map(s=>s.standard))];
+  const list = STAFF.students.filter(s=>attStd==='all'||s.standard===attStd);
+  const groups={}; list.forEach(s=>{(groups[s.standard]=groups[s.standard]||[]).push(s);});
+  let reg='';
+  Object.keys(groups).sort().forEach(std=>{
+    let tp=0,ta=0;
+    const rows=groups[std].map(s=>{ const a=STAFF.attendance[s.id]||{};
+      const days=Object.keys(a).filter(d=>d.startsWith(attMonth));
+      const p=days.filter(d=>a[d]==='P').length, ab=days.filter(d=>a[d]==='A').length; tp+=p; ta+=ab;
+      return `<div class="row"><span>🎒 ${esc(s.name)}</span><span><b style="color:var(--green)">P ${p}</b> · <b style="color:var(--red)">A ${ab}</b></span></div>`;}).join('');
+    reg+=`<div class="card"><h3>Standard ${esc(std)}</h3>${rows}<p style="margin-top:8px"><b>Total Present: ${tp} · Total Absent: ${ta}</b></p></div>`;
+  });
+  $('staff-body').innerHTML=`
+    <div class="card"><h3>✅ Mark Attendance</h3>
+      <label>Standard</label><select id="att-std"><option value="all">All Standards</option>
+      ${stds.map(s=>`<option value="${esc(s)}" ${attStd===s?'selected':''}>Standard ${esc(s)}</option>`).join('')}</select>
+      <label>Date</label><input type="date" id="att-date" value="${attDate}">
+      ${list.length?Object.keys(groups).sort().map(std=>`<h3 style="margin-top:14px">Standard ${esc(std)}</h3>`+
+        groups[std].map(s=>{ const st=(STAFF.attendance[s.id]||{})[attDate]||'';
+          return `<div class="row"><span>🎒 ${esc(s.name)}</span><span>
+          <button class="att-btn ${st==='P'?'P':''}" onclick="markAtt('${s.id}','P')">P</button>
+          <button class="att-btn ${st==='A'?'A':''}" onclick="markAtt('${s.id}','A')">A</button></span></div>`;}).join('')
+      ).join(''):'<p class="small-txt">No students in this standard.</p>'}
+    </div>
+    <div class="card"><h3>📅 Month Register</h3>
+      <label>Month</label><select id="att-month">${monthOptions(attMonth)}</select></div>
+    ${reg||'<div class="card">No attendance record.</div>'}`;
+  $('att-std').addEventListener('change',e=>{attStd=e.target.value;renderAttendance();});
+  $('att-date').addEventListener('change',e=>{attDate=e.target.value;renderAttendance();});
+  $('att-month').addEventListener('change',e=>{attMonth=e.target.value;renderAttendance();});
+}
+async function markAtt(id,status){
+  const cur=(STAFF.attendance[id]||{})[attDate];
+  const next = cur===status ? '' : status;
+  await api('markAttendance',{studentId:id,date:attDate,status:next});
+  STAFF=await api('staffData'); renderAttendance();
+}
+
+// ---------- Notices / Media / Leaves / Results / Teachers ----------
+function renderNotices(){
+  $('staff-body').innerHTML=`<div class="card"><h3>📢 Send Notice</h3>
+    <label>Title</label><input id="n-title" placeholder="Example: Holiday Tomorrow">
+    <label>Notice</label><textarea id="n-text" rows="3"></textarea>
+    <div class="err" id="n-err"></div>
+    <button class="btn" onclick="sendNotice()">Send Notice</button></div>`+
+    STAFF.notices.map(n=>`<div class="card"><h3>📢 ${esc(n.title||'Notice')}</h3><p>${esc(n.text)}</p>
+      <p class="small-txt">${new Date(n.date).toLocaleString('en-IN')} · ${esc(n.by||'')}</p>
+      <button class="btn small red" onclick="delNotice('${n.id}')">🗑️ Delete</button></div>`).join('');
+}
+async function sendNotice(){ try{ await api('sendNotice',{title:$('n-title').value,text:$('n-text').value}); confetti(); loadStaff(); }catch(e){ err('n-err',e.message);} }
+async function delNotice(id){ await api('deleteNotice',{noticeId:id}); loadStaff(); }
+function mediaHtml(m, canDelete){
+  return `<div class="card media">${m.type==='video'
+    ? (m.src.startsWith('data:')?`<video src="${m.src}" controls></video>`:`<video src="${esc(m.src)}" controls></video>`)
+    : `<img src="${m.src}" onclick="bigPhoto(this.src)">`}
+    ${m.caption?`<p style="margin-top:8px">${esc(m.caption)}</p>`:''}
+    <p class="small-txt">${new Date(m.date).toLocaleDateString('en-IN')}</p>
+    ${canDelete?`<button class="btn small red" onclick="delMedia('${m.id}')">🗑️ Delete</button>`:''}</div>`;
+}
+function bigPhoto(src){ $('big-photo-img').src=src; $('big-photo').classList.add('on'); }
+function renderMedia(){
+  $('staff-body').innerHTML=`<div class="card"><h3>📸 Upload Photo / Video</h3>
+    <label>Photo file</label><input type="file" id="m-file" accept="image/*">
+    <label>Or video link</label><input id="m-link" placeholder="Paste video link (optional)">
+    <label>Caption</label><input id="m-cap">
+    <div class="err" id="m-err"></div>
+    <button class="btn" onclick="addMedia()">Upload</button></div>`+
+    (STAFF.media.length?STAFF.media.map(m=>mediaHtml(m,true)).join(''):'<div class="card">No photos or videos yet.</div>');
+}
+function fileToDataUrl(file, maxDim=1100){
+  return new Promise((resolve,reject)=>{
+    const img=new Image(); const url=URL.createObjectURL(file);
+    img.onload=()=>{ const scale=Math.min(1,maxDim/Math.max(img.width,img.height));
+      const c=document.createElement('canvas'); c.width=img.width*scale; c.height=img.height*scale;
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+      resolve(c.toDataURL('image/jpeg',0.82)); };
+    img.onerror=reject; img.src=url;
+  });
+}
+async function addMedia(){
+  try{ const link=$('m-link').value.trim(), file=$('m-file').files[0];
+    if(link) await api('addMedia',{type:'video',src:link,caption:$('m-cap').value});
+    else if(file) await api('addMedia',{type:'photo',src:await fileToDataUrl(file),caption:$('m-cap').value});
+    else throw new Error('Choose a photo or paste a video link.');
+    confetti(); loadStaff();
+  }catch(e){ err('m-err',e.message); }
+}
+async function delMedia(id){ await api('deleteMedia',{mediaId:id}); loadStaff(); }
+function renderLeaves(){
+  const name=id=>{ const s=STAFF.students.find(x=>x.id===id); return s?s.name+' (Standard '+s.standard+')':'Student'; };
+  $('staff-body').innerHTML = STAFF.leaves.length ? STAFF.leaves.map(l=>
+    `<div class="card"><h3>✉️ ${esc(name(l.studentId))}</h3><p>${esc(l.text)}</p>
+     <p class="small-txt">${new Date(l.date).toLocaleString('en-IN')}</p>
+     <button class="btn small red" onclick="delLeave('${l.id}')">🗑️ Delete</button></div>`).join('')
+    : '<div class="card">No leave applications yet.</div>';
+}
+async function delLeave(id){ await api('deleteLeave',{leaveId:id}); loadStaff(); }
+function renderResults(){
+  const name=id=>{ const s=STAFF.students.find(x=>x.id===id); return s?s.name:'Student'; };
+  $('staff-body').innerHTML=`<button class="btn" onclick="resultPopup('')">🏆 Add Test Result</button>`+
+    (STAFF.results.length?STAFF.results.map(r=>resultHtml(r,name(r.studentId),true)).join(''):'<div class="card">No test results yet.</div>');
+}
+function resultHtml(r, who, canDelete){
+  const pct=Math.round(r.marks/r.total*100);
+  return `<div class="card"><h3>🏆 ${esc(r.subject)}${r.test?' — '+esc(r.test):''}</h3>
+    ${who?`<p class="small-txt">🎒 ${esc(who)}</p>`:''}
+    <p style="font-size:20px"><b>${r.marks} / ${r.total}</b> · ${pct}%</p>
+    ${r.date?`<p class="small-txt">${esc(r.date)}</p>`:''}
+    ${r.remark?`<p>${esc(r.remark)}</p>`:''}
+    ${r.photo?`<img src="${r.photo}" style="width:100%;border-radius:14px;margin-top:8px" onclick="bigPhoto(this.src)">`:''}
+    ${canDelete?`<button class="btn small red" onclick="delResult('${r.id}')">🗑️ Delete Result</button>`:''}</div>`;
+}
+function resultPopup(studentId){
+  popup(`<h2>🏆 Add Test Result</h2>
+    <label>Student</label><select id="r-student">${STAFF.students.map(s=>
+      `<option value="${s.id}" ${s.id===studentId?'selected':''}>${esc(s.name)} (Standard ${esc(s.standard)})</option>`).join('')}</select>
+    <label>Subject</label><input id="r-subject" placeholder="Example: Maths">
+    <label>Test Name</label><input id="r-test" placeholder="Example: Chapter 5 Test">
+    <label>Marks Obtained</label><input id="r-marks" type="number" step="0.5" inputmode="decimal">
+    <label>Total Marks</label><input id="r-total" type="number" step="0.5" inputmode="decimal">
+    <label>Date</label><input id="r-date" type="date" value="${today()}">
+    <label>Remark</label><input id="r-remark" placeholder="Example: Very good">
+    <label>Photo of Test Paper</label><input type="file" id="r-photo" accept="image/*">
+    <div class="err" id="r-err"></div>
+    <button class="btn" onclick="addResult()">Upload Result</button>
+    <button class="btn white" onclick="closePopup()">Cancel</button>`);
+}
+async function addResult(){
+  try{ const file=$('r-photo').files[0];
+    await api('addResult',{studentId:$('r-student').value,subject:$('r-subject').value,test:$('r-test').value,
+      marks:$('r-marks').value,total:$('r-total').value,date:$('r-date').value,remark:$('r-remark').value,
+      photo:file?await fileToDataUrl(file):''});
+    closePopup(); confetti(); loadStaff();
+  }catch(e){ err('r-err',e.message); }
+}
+async function delResult(id){ if(!confirm('Delete this test result?')) return; await api('deleteResult',{resultId:id}); loadStaff(); }
+function renderTeachers(){
+  $('staff-body').innerHTML=`<button class="btn" onclick="addTeacherPopup()">➕ Add Teacher</button>`+
+    (STAFF.teachers.length?STAFF.teachers.map(t=>`<div class="card"><h3>👩‍🏫 ${esc(t.name)}</h3>
+      <p class="small-txt">Username: <b>${esc(t.username)}</b></p>
+      <button class="btn small red" onclick="delTeacher('${t.id}')">🗑️ Remove Teacher</button></div>`).join('')
+      :'<div class="card">No teachers yet. Tap Add Teacher.</div>');
+}
+function addTeacherPopup(){
+  popup(`<h2>➕ Add Teacher</h2>
+    <label>Teacher Name</label><input id="at-name">
+    <label>Username</label><input id="at-user" placeholder="Example: teacher1">
+    <label>Password</label><input id="at-pass">
+    <div class="err" id="at-err"></div>
+    <button class="btn" onclick="addTeacher()">Add Teacher</button>
+    <button class="btn white" onclick="closePopup()">Cancel</button>`);
+}
+async function addTeacher(){
+  try{ await api('addTeacher',{name:$('at-name').value,username:$('at-user').value,password:$('at-pass').value});
+    closePopup(); confetti(); loadStaff(); }catch(e){ err('at-err',e.message); }
+}
+async function delTeacher(id){ if(!confirm('Remove this teacher?')) return; await api('deleteTeacher',{teacherId:id}); loadStaff(); }
+
+
+// ---------- Student ----------
+async function loadStudent(){
+  try{ STUDENT = await api('studentData'); }catch(e){ logout(); return; }
+  renderStudent(); show('v-student');
+}
+function studentBack(){ studentSection='home'; renderStudent(); }
+function renderStudent(){
+  const s=STUDENT.student, b=$('student-body');
+  if(studentSection==='home'){
+    const m=thisMonth(), paid=STUDENT.feeMonths[m]||0, rem=s.monthlyFee-paid;
+    const label=rem<=0?'Paid':(paid>0?'Partly Paid':'Pending'), cls=rem<=0?'paid':(paid>0?'part':'pend');
+    b.innerHTML=`<img class="logo" style="width:110px;height:110px;margin-top:6px" src="logo.png">
+      <h2 style="text-align:center">Hello, ${esc(s.name)} 👋</h2>
+      <p class="tag">Standard ${esc(s.standard)}</p>
+      <div class="card"><h3>💰 ${monthName(m)} Fee</h3>
+        <p>Monthly Fee ₹${s.monthlyFee} · <span class="pill ${cls}">${label}</span></p>
+        ${rem>0?`<p><b>Paid ₹${paid} · Remaining fee: ₹${rem}</b></p>`:'<p><b>Full fee paid ✅</b></p>'}</div>
+      ${STUDENT.profiles.length>1?`<div class="card"><h3>👨‍👩‍👧 Profiles on This Number</h3>`+
+        STUDENT.profiles.map(p=>`<div class="row"><span>🎒 ${esc(p.name)}<br><span class="small-txt">Standard ${esc(p.standard)}</span></span>
+          ${p.current?'<span class="pill paid">This Profile</span>':`<button class="tab" onclick="switchProfile('${p.id}',${p.samePin})">Open</button>`}</div>`).join('')+'</div>':''}
+      <h3 style="color:var(--blue);margin:16px 0 10px">What's in Mission Classes?</h3>
+      <div class="grid">
+        <div class="tile" onclick="studentSection='fee';renderStudent()"><span class="ic">💰</span>Fee Section</div>
+        <div class="tile" onclick="studentSection='notices';renderStudent()"><span class="ic">📢</span>Notice Board</div>
+        <div class="tile" onclick="studentSection='attendance';renderStudent()"><span class="ic">✅</span>Attendance</div>
+        <div class="tile" onclick="studentSection='media';renderStudent()"><span class="ic">📸</span>Photos & Videos</div>
+        <div class="tile" onclick="studentSection='results';renderStudent()"><span class="ic">🏆</span>Test Results</div>
+        <div class="tile" onclick="studentSection='leave';renderStudent()"><span class="ic">✉️</span>Leave Application</div>
+      </div>
+      <div class="card" style="text-align:center"><h3>🔑 Unique Student Code</h3><p style="font-size:24px"><b>${esc(s.code)}</b></p></div>`;
+    return;
+  }
+  const back=`<button class="back" onclick="studentBack()"><span class="arr">←</span> Back</button>`;
+  if(studentSection==='fee'){
+    const m=thisMonth(), paid=STUDENT.feeMonths[m]||0, rem=s.monthlyFee-paid;
+    b.innerHTML=back+`<h2>💰 My Fee</h2>
+      <div class="card"><p>Monthly Fee: <b>₹${s.monthlyFee}</b></p>
+      <p>${monthName(m)}: Paid ₹${paid}${rem>0?' · <b>Remaining fee: ₹'+rem+'</b>':' · <b>Full fee paid ✅</b>'}</p></div>
+      <div class="card"><h3>Month List — Previous Fee Record</h3>${feeRecordHtml(s,STUDENT.feePayments)}</div>`;
+  }
+  else if(studentSection==='notices'){
+    b.innerHTML=back+'<h2>📢 Notice Board</h2>'+(STUDENT.notices.length?STUDENT.notices.map(n=>
+      `<div class="card"><h3>📢 ${esc(n.title||'Notice')}</h3><p>${esc(n.text)}</p>
+       <p class="small-txt">${new Date(n.date).toLocaleString('en-IN')}</p></div>`).join('')
+      :'<div class="card">No notices yet.</div>');
+  }
+  else if(studentSection==='attendance'){
+    b.innerHTML=back+`<h2>✅ My Attendance</h2>
+      <div class="card"><label>Month</label><select id="my-att-month">${monthOptions(attMonth)}</select>
+      <div id="my-att-cal" style="margin-top:12px"></div><p id="my-att-total" style="margin-top:10px"></p></div>`;
+    const draw=()=>{ const m=$('my-att-month').value; attMonth=m;
+      const [y,mo]=m.split('-').map(Number); const days=new Date(y,mo,0).getDate();
+      let p=0,a=0,html='<div class="cal">';
+      for(let d=1;d<=days;d++){ const key=m+'-'+String(d).padStart(2,'0'); const st=STUDENT.attendance[key]||'';
+        if(st==='P')p++; if(st==='A')a++;
+        html+=`<div class="${st}" style="animation-delay:${d*18}ms">${d}${st?'<br>'+st:''}</div>`; }
+      $('my-att-cal').innerHTML=html+'</div>';
+      $('my-att-total').innerHTML=`<b style="color:var(--green)">Total Present: ${p}</b> · <b style="color:var(--red)">Total Absent: ${a}</b>`; };
+    $('my-att-month').addEventListener('change',draw); draw();
+  }
+  else if(studentSection==='media'){
+    b.innerHTML=back+'<h2>📸 Photos & Videos</h2>'+(STUDENT.media.length?STUDENT.media.map(m=>mediaHtml(m,false)).join('')
+      :'<div class="card">No photos or videos yet.</div>');
+  }
+  else if(studentSection==='results'){
+    const rs=STUDENT.results;
+    const avg=rs.length?Math.round(rs.reduce((a,r)=>a+r.marks/r.total*100,0)/rs.length):0;
+    b.innerHTML=back+'<h2>🏆 My Test Results</h2>'+(rs.length?
+      `<div class="card" style="text-align:center"><h3>Average</h3><p style="font-size:30px"><b>${avg}%</b></p></div>`+
+      rs.map(r=>resultHtml(r,'',false)).join('')
+      :'<div class="card">No test results yet.</div>');
+  }
+  else if(studentSection==='leave'){
+    b.innerHTML=back+`<h2>✉️ Leave Application</h2>
+      <div class="card"><label>Write your leave application</label>
+      <textarea id="leave-text" rows="5" placeholder="Respected Teacher, I will be absent on... because..."></textarea>
+      <div class="err" id="leave-err"></div><div class="ok" id="leave-ok"></div>
+      <button class="btn" onclick="submitLeave()">Submit Application</button></div>`+
+      (STUDENT.leaves.length?'<h3 style="color:var(--blue);margin:14px 0 8px">My Applications</h3>'+
+        STUDENT.leaves.map(l=>`<div class="card"><p>${esc(l.text)}</p><p class="small-txt">${new Date(l.date).toLocaleString('en-IN')}</p></div>`).join(''):'');
+  }
+  window.scrollTo(0,0);
+}
+async function switchProfile(id, samePin){
+  if(samePin){ try{ const r=await api('switchProfile',{studentId:id}); setSession(r.token,'student'); studentSection='home'; loadStudent(); }catch(e){ alert(e.message);} return; }
+  popup(`<h2>🔑 Enter Security PIN</h2><p class="small-txt">This profile has a different PIN.</p>
+    <label>Security PIN</label><input id="sw-pin" type="password" inputmode="numeric">
+    <div class="err" id="sw-err"></div>
+    <button class="btn" onclick="switchProfilePin('${id}')">Open Profile</button>
+    <button class="btn white" onclick="closePopup()">Cancel</button>`);
+}
+async function switchProfilePin(id){
+  try{ const r=await api('switchProfile',{studentId:id,pin:$('sw-pin').value});
+    setSession(r.token,'student'); closePopup(); studentSection='home'; loadStudent();
+  }catch(e){ err('sw-err',e.message); }
+}
+async function submitLeave(){
+  try{ await api('submitLeave',{text:$('leave-text').value});
+    STUDENT=await api('studentData'); renderStudent();
+    const ok=$('leave-ok'); if(ok){ ok.textContent='✅ Leave application submitted!'; ok.style.display='block'; }
+    confetti();
+  }catch(e){ err('leave-err',e.message); }
+}
+
+// Restore session
+if(TOKEN && (ROLE==='super'||ROLE==='teacher')) loadStaff();
+else if(TOKEN && ROLE==='student') loadStudent();
+
+</script>
+</body>
+</html>
